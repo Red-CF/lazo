@@ -1,5 +1,9 @@
 # lazo
 
+[![CI](https://img.shields.io/badge/build-pending-lightgrey.svg)](https://github.com/Red-CF/lazo/actions)
+[![coverage](https://img.shields.io/badge/coverage-pending-lightgrey.svg)](https://github.com/Red-CF/lazo/actions)
+
+
 Lazo is a Spanish word for a rope used to tie something down or catch it. That
 is the job of this tool: it holds the shared conventions of my Rust projects in
 one place, so each project reads from the same source instead of slowly
@@ -39,10 +43,20 @@ The exit code is 2 when a core gate is missing. Warnings mean an optional
 convention is not followed, and they do not change the exit code. Some checks
 only report information.
 
-### new  (planned)
+### new
 
-Scaffolds a new Rust project from the same shared files, so the next project
-starts tied instead of being patched later.
+Scaffolds a Rust project with the shared setup from `templates/`.
+
+```
+sh
+lazo new NAME
+lazo new NAME --repo Red-CF/NAME   # explicit GitHub slug
+```
+
+It creates the project directory with Cargo.toml, ci.yml, LICENSE,
+install.sh, uninstall.sh, .gitignore, README.md with badges, docs/COMMANDS.md
+and a hello `src/main.rs`, and runs git init on main. It does not commit
+anything, so the first commit stays in the owner's words.
 
 ### sync  (planned)
 

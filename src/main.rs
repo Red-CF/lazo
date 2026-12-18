@@ -2,6 +2,7 @@ use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
 use lazo::doctor;
+use lazo::new as scaffold;
 
 #[derive(Parser)]
 struct Cli {
@@ -11,16 +12,19 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Check repos for drift against the shared repo conventions.
+    /// Check repos for drift from the shared repo conventions.
     /// With no DIRs, scans every Cargo project under ~/proy.
     Doctor {
         /// Projects (or a parent directory) to check
         dirs: Vec<PathBuf>,
     },
-    /// Scaffold a new Rust project from the shared templates. (planned)
+    /// Scaffold a new Rust project with the shared setup
     New {
-        #[arg()]
-        _name: String,
+        /// Project name, also the directory name
+        name: String,
+        /// GitHub slug, defaults to Red-CF/<name>
+        #[arg(long)]
+        repo: Option<String>,
     },
 }
 
@@ -32,9 +36,11 @@ fn main() {
             let projects = collect_projects(&roots);
             doctor::run(&projects);
         }
-        Cmd::New { .. } => {
-            eprintln!("lazo new: not implemented yet (Phase 2)");
-            std::process::exit(9);
+        Cmd::New { name, repo } => {
+            if let Err(e) = scaffold::run(&name, repo.as_deref()) {
+                eprintln!("lazo new: {e}");
+                std::process::exit(1);
+            }
         }
     }
 }

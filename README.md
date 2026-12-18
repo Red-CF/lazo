@@ -5,13 +5,13 @@ is the job of this tool: it holds the shared conventions of my Rust projects in
 one place, so each project reads from the same source instead of slowly
 gathering small differences over time.
 
-It has two purposes. The first is practical. It keeps the Red-CF projects
-(gkv, baztet, log-cardio, mentl, and others) consistent in their CI gates,
-install scripts, docs skeleton, README badges and release profiles. The second
-is why I write it: I want to get better at working with AI agents when
-building software. Having a tool that enforces standards, gives fast feedback,
-and makes the guardrails explicit is a good way to practice that. The repos
-are the testing ground. What I learn here applies to whatever comes after.
+It has two purposes. The first is practical. It keeps my Rust projects
+consistent in their CI gates, install scripts, docs skeleton, README badges
+and release profiles. The second is why I write it: I want to get better at
+working with AI agents when building software. Having a tool that enforces
+standards, gives fast feedback, and makes the guardrails explicit is a good
+way to practice that. The repos are the testing ground. What I learn here
+applies to whatever comes after.
 
 ## Commands
 

@@ -2,7 +2,7 @@
 name = "lazo"
 version = "0.1.0"
 edition = "2024"
-description = "The tie that holds the Red-CF Rust projects together: repo conformance checks (doctor), scaffolding (new) and shared-file sync. Built as much to sharpen AI-assisted development practice as to serve the repos."
+description = "Holds the shared conventions of my Rust projects in one place: repo conformance checks (doctor), scaffolding (new) and shared-file sync. Written as much to practice AI-assisted development as to serve the repos."
 license = "Apache-2.0"
 repository = "https://github.com/Red-CF/lazo"
 

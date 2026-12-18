@@ -3,7 +3,7 @@
 
 #[cfg(test)]
 mod tests {
-    use harness::doctor::{self, Status};
+    use lazo::doctor::{self, Status};
     use std::path::{Path, PathBuf};
 
     const CI_GOOD: &str = r#"
@@ -25,7 +25,7 @@ jobs:
 "#;
 
     fn tmp(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("harness-test-{name}-{}", std::process::id()));
+        let d = std::env::temp_dir().join(format!("lazo-test-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         std::fs::create_dir_all(d.join(".github/workflows")).unwrap();
         d

@@ -1,7 +1,7 @@
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
 
-use harness::doctor;
+use lazo::doctor;
 
 #[derive(Parser)]
 struct Cli {
@@ -11,13 +11,13 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Check repos for drift against the harness conventions.
+    /// Check repos for drift against the shared repo conventions.
     /// With no DIRs, scans every Cargo project under ~/proy.
     Doctor {
         /// Projects (or a parent directory) to check
         dirs: Vec<PathBuf>,
     },
-    /// Scaffold a new Rust project from the harness templates. (planned)
+    /// Scaffold a new Rust project from the shared templates. (planned)
     New {
         #[arg()]
         _name: String,
@@ -33,7 +33,7 @@ fn main() {
             doctor::run(&projects);
         }
         Cmd::New { .. } => {
-            eprintln!("harness new: not implemented yet (Phase 2)");
+            eprintln!("lazo new: not implemented yet (Phase 2)");
             std::process::exit(9);
         }
     }
@@ -58,7 +58,7 @@ fn collect_projects(roots: &[PathBuf]) -> Vec<PathBuf> {
             continue;
         }
         let Ok(rd) = std::fs::read_dir(r) else {
-            eprintln!("harness: not a directory: {}", r.display());
+            eprintln!("lazo: not a directory: {}", r.display());
             continue;
         };
         let mut kids: Vec<PathBuf> = rd

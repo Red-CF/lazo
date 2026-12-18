@@ -1,9 +1,10 @@
 [package]
-name = "harness"
+name = "lazo"
 version = "0.1.0"
 edition = "2024"
-description = "Dev harness for the Red-CF Rust projects: checks repo conformance (doctor) and scaffolds new ones."
+description = "The tie that holds the Red-CF Rust projects together: repo conformance checks (doctor), scaffolding (new) and shared-file sync. Built as much to sharpen AI-assisted development practice as to serve the repos."
 license = "Apache-2.0"
+repository = "https://github.com/Red-CF/lazo"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }

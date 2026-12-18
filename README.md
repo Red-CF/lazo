@@ -1,17 +1,23 @@
-# harness
+# lazo
 
-Shared dev harness for the Red-CF Rust projects (gkv, baztet, log-cardio, mentl...).
-It exists because those repos each hand-copied the same conventions — CI gates,
-install scripts, docs skeleton, README badges, release profile — and every copy
-drifted a little. harness holds the one canon and keeps the rest honest.
+*lazo* is Spanish for the tie, the lasso — the rope that holds things together
+and lets you guide them. That's what this tool does for my Rust projects: one
+canon for repo conventions, instead of hand-copied files drifting apart.
+
+It is part product, part practice. The product side keeps the Red-CF projects
+(gkv, baztet, log-cardio, mentl...) consistent: CI gates, install scripts,
+docs skeleton, README badges, release profiles. The practice side is the real
+reason it exists — I use it to sharpen how I harness AI agents for
+development: shared standards, feedback loops and guardrails that make
+LLM-driven work land well. The repos are the proving ground, not the point.
 
 ## Commands
 
 ### doctor
 
 ```sh
-harness doctor              # every Cargo project under ~/proy
-harness doctor ~/proy/gkv   # explicit projects or parent dirs
+lazo doctor              # every Cargo project under ~/proy
+lazo doctor ~/proy/gkv   # explicit projects or parent dirs
 ```
 
 Reads only. Reports, per repo, where the project drifts from the shared setup:
@@ -29,7 +35,7 @@ convention not followed · **○** info.
 ### new  (planned)
 
 Scaffolds a new Rust project from the same templates, so the next repo starts
-conforming instead of being retrofitted.
+tied instead of being retrofitted.
 
 ### sync  (planned)
 
